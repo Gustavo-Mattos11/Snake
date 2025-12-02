@@ -6,6 +6,7 @@ buttons = ["START", "CONTROLS", "QUIT"]
 # C
 
 # F
+font_color_selected = 255, 0, 0
 font_name = "Arial"
 font_color_blue = 0, 0, 255
 font_size = 20
