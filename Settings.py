@@ -1,0 +1,20 @@
+# Configurações para o jogo Snake
+
+# Tela
+SCREEN_WIDTH = 500
+SCREEN_HEIGHT = 500
+
+# Grid
+CELL_SIZE = 20
+GRID_WIDTH = SCREEN_WIDTH // CELL_SIZE
+GRID_HEIGHT = SCREEN_HEIGHT // CELL_SIZE
+
+# Jogo
+FPS = 12
+
+# Cores
+BG = (30, 30, 30)
+SNAKE = (0, 200, 0)
+HEAD = (0, 255, 0)
+FOOD = (255, 80, 80)
+TEXT = (240, 240, 240)

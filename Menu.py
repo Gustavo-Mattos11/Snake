@@ -1,20 +1,27 @@
-from Constants import menu_buttons, font_size, font_color_blue, font_name, screen_width
 import pygame
-
-# Defina uma cor para o botão selecionado
-font_color_selected = (255, 0, 0)  # Vermelho
+from Constants import font_color_selected, font_color_blue, menu_buttons, get_fonts
+from Settings import SCREEN_WIDTH, SCREEN_HEIGHT
 
 class Menu:
     @staticmethod
-    def renderButton(selected_index: int):
-        font = pygame.font.SysFont(font_name, font_size)
+    def renderButton(selected_index):
+        font, _ = get_fonts(SCREEN_WIDTH, SCREEN_HEIGHT)
+
         text_surfaces = []
         text_rects = []
+
+        # posições RESPONSIVAS
+        start_y = int(SCREEN_HEIGHT * 0.4)
+        step = int(SCREEN_HEIGHT * 0.08)
+
         for i, button in enumerate(menu_buttons):
-            # Se for o botão selecionado, usa a cor diferente
             color = font_color_selected if i == selected_index else font_color_blue
-            surf = font.render(button.value, True, color)
-            rect = surf.get_rect(center=(screen_width // 2, 100 + i * 40))
+            text = button.value
+
+            surf = font.render(text, True, color)
+            rect = surf.get_rect(center=(SCREEN_WIDTH // 2, start_y + i * step))
+
             text_surfaces.append(surf)
             text_rects.append(rect)
+
         return text_surfaces, text_rects

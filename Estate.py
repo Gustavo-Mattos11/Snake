@@ -5,3 +5,4 @@ class State(Enum):
     MENU = "Menu"
     QUIT = "Quit"
     CONTROL = "Control"
+    PLAYING = "Playing"
